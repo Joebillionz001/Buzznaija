@@ -1,0 +1,16 @@
+[Unit]
+Description=gunicorn daemon for BuzzNaija
+After=network.target
+
+[Service]
+# Run as your regular user; change if you created a dedicated deploy user
+User=lawijustice
+Group=www-data
+WorkingDirectory=/home/lawijustice/Desktop/Buzznaija
+# Load environment variables from the project .env file
+EnvironmentFile=/home/lawijustice/Desktop/Buzznaija/.env
+Environment="PATH=/home/lawijustice/Desktop/Buzznaija/.venv/bin"
+ExecStart=/home/lawijustice/Desktop/Buzznaija/.venv/bin/gunicorn --access-logfile - --workers 3 --bind unix:/run/gunicorn/buzznaija.sock buzznaija_project.wsgi:application
+
+[Install]
+WantedBy=multi-user.target

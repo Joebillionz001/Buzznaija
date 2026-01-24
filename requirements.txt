@@ -10,3 +10,9 @@ pytz
 asgiref
 sqlparse
 python-dotenv
+Pillow
+django-storages[boto3]
+boto3
+django-cloudinary-storage
+cloudinary
+sentry-sdk

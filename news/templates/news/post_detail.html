@@ -5,64 +5,193 @@
 
 {% block content %}
 <div class="row">
-    <div class="col-md-8">
+    <div class="col-lg-8">
         <!-- Post Content -->
         <article>
             <header class="mb-4">
-                <h1 class="fw-bolder mb-1">{{ post.title }}</h1>
-                <div class="text-muted fst-italic mb-2">Posted on {{ post.published_at|date:"F d, Y" }}</div>
-                <a class="badge bg-secondary text-decoration-none link-light"
-                    href="{% url 'homepage' %}?category={{ post.category }}">{{ post.category }}</a>
+                <h1 class="fw-bolder mb-2">{{ post.title }}</h1>
+                <div class="post-meta mb-3">
+                    <span><i class="bi bi-calendar3"></i> {{ post.published_at|date:"F d, Y" }}</span>
+                    <span><i class="bi bi-tag"></i> 
+                        <a href="{% url 'homepage' %}?category={{ post.category }}" class="badge bg-danger text-decoration-none">{{ post.category }}</a>
+                    </span>
+                    <span><i class="bi bi-eye"></i> {{ post.view_count }} views</span>
+                </div>
             </header>
-            {% if post.image_url %}
-            <figure class="mb-4"><img class="img-fluid rounded" src="{{ post.image_url }}" alt="{{ post.title }}">
+
+            {% if post.video %}
+            <figure class="mb-4">
+                <video class="img-fluid rounded" style="width: 100%; background-color: #000;" controls>
+                    <source src="{{ post.video.url }}">
+                    Your browser does not support the video tag.
+                </video>
+                <figcaption class="text-muted small mt-2">Video: {{ post.title }}</figcaption>
             </figure>
+            {% elif post.image %}
+            <figure class="mb-4">
+                <img class="img-fluid rounded" src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width: 100%;">
+            </figure>
+            {% elif post.image_url %}
+            <figure class="mb-4">
+                <img class="img-fluid rounded" src="{{ post.image_url }}" alt="{{ post.title }}" style="max-width: 100%;">
+            </figure>
+            {% else %}
+            <div class="bg-light rounded p-4 mb-4 text-center">
+                <i class="bi bi-image fs-1 text-muted"></i>
+                <p class="text-muted mt-2">No featured image</p>
+            </div>
             {% endif %}
-            <section class="mb-5">
-                <p class="fs-5 mb-4">{{ post.content|linebreaks }}</p>
+
+            <section class="mb-5 article-content">
+                <p class="lead mb-4">{{ post.short_description }}</p>
+                {{ post.content|linebreaks }}
             </section>
+
+            <!-- Share Buttons -->
+            <div class="mb-5 p-3 bg-light rounded">
+                <h5 class="mb-3">Share this article</h5>
+                <a href="https://x.com/intent/tweet?url=https://buzznaija.com{% url 'post_detail' post.pk %}&text={{ post.title }}" target="_blank" class="btn btn-outline-dark btn-sm me-2">
+                    <i class="bi bi-twitter-x"></i> Share on X
+                </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm me-2">
+                    <i class="bi bi-facebook"></i> Share on Facebook
+                </a>
+                <a href="https://wa.me/?text={{ post.title }} https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-whatsapp"></i> Share on WhatsApp
+                </a>
+            </div>
         </article>
 
         <!-- Comments Section -->
         <section class="mb-5">
-            <div class="card bg-light">
+            <h3 class="mb-4">Comments ({{ comments|length }})</h3>
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title mb-3">Leave a Comment</h5>
+                    <h5 class="card-title mb-3"><i class="bi bi-chat-left-text"></i> Leave a Comment</h5>
                     <form method="POST">
                         {% csrf_token %}
                         <div class="mb-3">
-                            <input type="text" name="author" class="form-control" placeholder="Your Name" required>
+                            <label class="form-label">Your Name</label>
+                            <input type="text" name="author" class="form-control" placeholder="John Doe" required>
                         </div>
                         <div class="mb-3">
-                            <textarea name="body" class="form-control" rows="3" placeholder="Join the discussion..."
-                                required></textarea>
+                            <label class="form-label">Your Comment</label>
+                            <textarea name="body" class="form-control" rows="4" placeholder="Share your thoughts..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-buzz">Submit</button>
+                        <button type="submit" class="btn btn-buzz"><i class="bi bi-send"></i> Post Comment</button>
                     </form>
-                    <hr>
-                    {% for comment in comments %}
-                    <div class="d-flex mb-3">
-                        <div class="flex-shrink-0"><i class="bi bi-person-circle fs-2"></i></div>
-                        <div class="ms-3">
-                            <div class="fw-bold">{{ comment.author }}</div>
-                            {{ comment.body }}
-                            <div class="text-muted small">{{ comment.created_at|timesince }} ago</div>
-                        </div>
-                    </div>
-                    {% empty %}
-                    <p>No comments yet. Be the first to comment!</p>
-                    {% endfor %}
                 </div>
             </div>
+
+            {% if comments %}
+            <h5 class="mt-4 mb-3">Recent Comments</h5>
+            {% for comment in comments %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h6 class="card-title mb-0 fw-bold">{{ comment.author }}</h6>
+                            <small class="text-muted"><i class="bi bi-calendar3"></i> {{ comment.created_at|timesince }} ago</small>
+                        </div>
+                        <i class="bi bi-chat-bubble-fill text-danger"></i>
+                    </div>
+                    <p class="card-text mt-2">{{ comment.body }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="alert alert-info mt-4">
+                <i class="bi bi-info-circle"></i> No comments yet. Be the first to comment!
+            </div>
+            {% endif %}
         </section>
     </div>
 
     <!-- Sidebar -->
-    <div class="col-md-4">
-        <h4>Related Posts</h4>
-        {% for related in related_posts %}
-        <p><a href="{% url 'post_detail' related.pk %}">{{ related.title }}</a></p>
-        {% endfor %}
+    <div class="col-lg-4">
+        <!-- Related Posts -->
+        {% if related_posts %}
+        <div class="sidebar-box">
+            <h4><i class="bi bi-link-45deg"></i> Related Posts</h4>
+            <ul class="list-unstyled mb-0">
+                {% for related in related_posts %}
+                <li>
+                    <a href="{% url 'post_detail' related.pk %}" class="d-block py-2">
+                        <strong>{{ related.title|truncatechars:60 }}</strong>
+                        <div class="text-muted small">{{ related.published_at|date:"M d, Y" }}</div>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Support Box -->
+        <div class="sidebar-box" style="background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%); border: 1px solid rgba(229, 9, 20, 0.2);">
+            <h4><i class="bi bi-heart-fill"></i> Support Us</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Help us continue bringing you quality news and entertainment.</p>
+            <button class="btn btn-buzz w-100" data-bs-toggle="modal" data-bs-target="#supportModal">
+                <i class="bi bi-heart"></i> Donate
+            </button>
+        </div>
+
+        <!-- Share Box -->
+        <div class="sidebar-box">
+            <h4><i class="bi bi-share"></i> Share This</h4>
+            <div class="d-grid gap-2">
+                <a href="https://x.com/intent/tweet?url=https://buzznaija.com{% url 'post_detail' post.pk %}&text={{ post.title }}" target="_blank" class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-twitter-x"></i> X
+                </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-facebook"></i> Facebook
+                </a>
+                <a href="https://wa.me/?text={{ post.title }} https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
     </div>
 </div>
+
+<!-- Add Article Content CSS -->
+<style>
+    .article-content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .article-content p {
+        margin-bottom: 1.5rem;
+    }
+
+    .article-content h2 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--primary-color);
+    }
+
+    .article-content h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .article-content blockquote {
+        border-left: 4px solid var(--primary-color);
+        padding-left: 1.5rem;
+        margin: 1.5rem 0;
+        font-style: italic;
+        color: var(--text-light);
+    }
+
+    .article-content ul, 
+    .article-content ol {
+        margin-bottom: 1.5rem;
+        padding-left: 2rem;
+    }
+
+    .article-content li {
+        margin-bottom: 0.5rem;
+    }
+</style>
 {% endblock %}

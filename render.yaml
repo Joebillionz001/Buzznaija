@@ -1,0 +1,29 @@
+# Render service definition for deploying the Django app
+# See https://render.com/docs/deploy-django
+services:
+  - type: web
+    name: buzznaija-web
+    env: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn buzznaija_project.wsgi --log-file -
+    releaseCommand: |
+      python manage.py migrate --noinput
+      python manage.py collectstatic --noinput
+    envVars:
+      - key: SECRET_KEY
+      - key: DATABASE_URL
+      - key: ALLOWED_HOSTS
+      - key: USE_S3
+      - key: AWS_STORAGE_BUCKET_NAME
+      - key: AWS_ACCESS_KEY_ID
+      - key: AWS_SECRET_ACCESS_KEY
+      - key: USE_CLOUDINARY
+      - key: CLOUDINARY_URL
+      - key: EMAIL_HOST
+      - key: EMAIL_HOST_USER
+      - key: EMAIL_HOST_PASSWORD
+      - key: EMAIL_PORT
+      - key: EMAIL_USE_TLS
+      - key: ADS_EMAIL

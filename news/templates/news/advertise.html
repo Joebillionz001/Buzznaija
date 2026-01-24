@@ -1,0 +1,265 @@
+{% extends 'news/base.html' %}
+
+{% block title %}Advertise with BuzzNaija{% endblock %}
+{% block description %}Promote your brand to millions of engaged Nigerian readers. Partner with BuzzNaija for targeted advertising solutions.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="mb-5 py-5" style="background: linear-gradient(135deg, rgba(229, 9, 20, 0.9) 0%, rgba(255, 107, 53, 0.8) 100%); color: white; border-bottom: 4px solid var(--primary-color);">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-2"><i class="bi bi-megaphone-fill"></i> Advertise with BuzzNaija</h1>
+        <p class="lead fs-5 mb-0">Reach millions of engaged Nigerian readers across news, entertainment and sports. Partner with BuzzNaija to promote your brand, products, and events.</p>
+    </div>
+</section>
+
+<div class="row">
+    <!-- Main Content -->
+    <div class="col-lg-8">
+        <!-- Why Advertise -->
+        <section class="card mb-4 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title mb-4"><i class="bi bi-star-fill text-warning"></i> Why advertise with us?</h3>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-eye fs-4 text-danger"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6>High Visibility</h6>
+                                <p class="small text-muted mb-0">Featured on a fast-growing local news site with daily active users.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-bullseye fs-4 text-danger"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6>Targeted Placements</h6>
+                                <p class="small text-muted mb-0">Homepage heroes, article sidebars, and category-specific placements.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-lightning-fill fs-4 text-danger"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6>Flexible Packages</h6>
+                                <p class="small text-muted mb-0">Sponsorships, display ads, and sponsored content options available.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="bi bi-graph-up fs-4 text-danger"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6>Analytics & Reporting</h6>
+                                <p class="small text-muted mb-0">Detailed performance metrics and campaign ROI tracking.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages -->
+        <section class="mb-4">
+            <h3 class="mb-4"><i class="bi bi-box-seam"></i> Advertising Packages</h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100 hover-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title">Starter Pack</h5>
+                                <span class="badge bg-danger">Popular</span>
+                            </div>
+                            <p class="fs-4 fw-bold text-danger mb-3">₦30,000</p>
+                            <ul class="list-unstyled small text-muted">
+                                <li><i class="bi bi-check-circle text-success"></i> Homepage banner (7 days)</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Basic analytics</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Email notification</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Support team assistance</li>
+                            </ul>
+                            <button class="btn btn-outline-danger w-100 mt-3" data-bs-toggle="modal" data-bs-target="#inquireModal" data-package="Starter">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100 hover-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title">Growth Pack</h5>
+                                <span class="badge bg-warning text-dark">Recommended</span>
+                            </div>
+                            <p class="fs-4 fw-bold text-danger mb-3">₦70,000</p>
+                            <ul class="list-unstyled small text-muted">
+                                <li><i class="bi bi-check-circle text-success"></i> Homepage + category placement</li>
+                                <li><i class="bi bi-check-circle text-success"></i> 14-day campaign duration</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Social media promotion</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Detailed analytics report</li>
+                            </ul>
+                            <button class="btn btn-danger w-100 mt-3" data-bs-toggle="modal" data-bs-target="#inquireModal" data-package="Growth">
+                                Inquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">Premium Sponsorship</h5>
+                            <p class="text-muted mb-2">For exclusive brand partnerships, section sponsorships, newsletter inclusion, and comprehensive campaign strategies.</p>
+                            <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#inquireModal" data-package="Premium">
+                                Contact for Custom Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title mb-4"><i class="bi bi-envelope"></i> Send Us Your Inquiry</h3>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                <form method="post" action="{% url 'advertise' %}">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label fw-bold">Your Name <span class="text-danger">*</span></label>
+                            <input type="text" name="name" id="name" class="form-control form-control-lg" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" name="email" id="email" class="form-control form-control-lg" placeholder="you@company.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="company" class="form-label fw-bold">Company / Brand</label>
+                            <input type="text" name="company" id="company" class="form-control form-control-lg" placeholder="Your Company Name (optional)">
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label fw-bold">Message <span class="text-danger">*</span></label>
+                            <textarea name="message" id="message" rows="5" class="form-control form-control-lg" placeholder="Tell us about your campaign goals, target audience, and budget..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-danger btn-lg w-100">
+                                <i class="bi bi-send"></i> Send Inquiry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+        <!-- Quick Contact -->
+        <div class="sidebar-box mb-4">
+            <h4><i class="bi bi-telephone-fill"></i> Quick Contact</h4>
+            <div class="mb-3">
+                <strong>Email</strong>
+                <p class="mb-0"><a href="mailto:ads@buzznaija.com" class="text-decoration-none">ads@buzznaija.com</a></p>
+            </div>
+            <div class="mb-3">
+                <strong>Phone</strong>
+                <p class="mb-0"><a href="tel:08062098556" class="text-decoration-none">08062098556</a></p>
+            </div>
+            <div>
+                <strong>Office</strong>
+                <p class="mb-0">Lagos, Nigeria</p>
+            </div>
+        </div>
+
+        <!-- Ad Guidelines -->
+        <div class="sidebar-box mb-4">
+            <h4><i class="bi bi-file-earmark-check"></i> Ad Guidelines</h4>
+            <ul class="small text-muted list-unstyled">
+                <li><strong>Formats:</strong> Static banners (JPG/PNG), GIFs (≤150KB), HTML5</li>
+                <li class="mt-2"><strong>Standards:</strong> Must comply with Nigerian advertising regulations</li>
+                <li class="mt-2"><strong>Setup:</strong> Full specs and technical requirements provided after inquiry</li>
+                <li class="mt-2"><strong>Support:</strong> Our team assists with creative optimization</li>
+            </ul>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="sidebar-box" style="background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%); border: 1px solid rgba(229, 9, 20, 0.2);">
+            <h4><i class="bi bi-quote"></i> Advertiser Success</h4>
+            <p class="small mb-3 fst-italic">"Partnering with BuzzNaija gave us excellent ROI and brand visibility across Nigeria."</p>
+            <p class="small text-muted mb-0"><strong>— Marketing Director, Tech Startup</strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- Inquiry Modal (Pre-filled with package) -->
+<div class="modal fade" id="inquireModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title">Advertising Inquiry</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action="{% url 'advertise' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="modal_name" class="form-label">Your Name</label>
+                        <input type="text" name="name" id="modal_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal_email" class="form-label">Email Address</label>
+                        <input type="email" name="email" id="modal_email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal_company" class="form-label">Company</label>
+                        <input type="text" name="company" id="modal_company" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="modal_message" class="form-label">Message</label>
+                        <textarea name="message" id="modal_message" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100">Submit Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('[data-bs-toggle="modal"][data-package]').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const package = this.getAttribute('data-package');
+        document.getElementById('modal_message').value = `I'm interested in the ${package} advertising package. Please provide more details.`;
+    });
+});
+</script>
+
+<style>
+    .hover-card {
+        transition: var(--transition);
+    }
+
+    .hover-card:hover {
+        box-shadow: 0 12px 24px rgba(229, 9, 20, 0.2) !important;
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}
