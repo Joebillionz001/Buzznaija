@@ -7,7 +7,7 @@ services:
     plan: free
     branch: main
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn buzznaija_project.wsgi --log-file -
+    startCommand: gunicorn buzznaija_project.wsgi:application --log-file -
     releaseCommand: |
       python manage.py migrate --noinput
       python manage.py collectstatic --noinput

@@ -1,1 +1,1 @@
-web: gunicorn buzznaija_project.wsgi --log-file -
+web: gunicorn buzznaija_project.wsgi:application --log-file -
