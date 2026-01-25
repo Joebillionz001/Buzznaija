@@ -154,6 +154,14 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Max upload size for user-uploaded files (bytes). Default 50 MB.
 MAX_UPLOAD_SIZE = int(os.environ.get("MAX_UPLOAD_SIZE", 50 * 1024 * 1024))
 
+# Cache configuration - use simple in-memory cache for free tier
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "unique-snowflake",
+    }
+}
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
