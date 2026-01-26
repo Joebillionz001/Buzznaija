@@ -145,19 +145,19 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="name" class="form-label fw-bold">Your Name <span class="text-danger">*</span></label>
-                            <input type="text" name="name" id="name" class="form-control form-control-lg" placeholder="Jane Doe" required>
+                            <input type="text" name="name" id="name" class="form-control form-control-lg" placeholder="Jane Doe" required autocomplete="name">
                         </div>
                         <div class="col-md-6">
                             <label for="email" class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
-                            <input type="email" name="email" id="email" class="form-control form-control-lg" placeholder="you@company.com" required>
+                            <input type="email" name="email" id="email" class="form-control form-control-lg" placeholder="you@company.com" required autocomplete="email">
                         </div>
                         <div class="col-12">
                             <label for="company" class="form-label fw-bold">Company / Brand</label>
-                            <input type="text" name="company" id="company" class="form-control form-control-lg" placeholder="Your Company Name (optional)">
+                            <input type="text" name="company" id="company" class="form-control form-control-lg" placeholder="Your Company Name (optional)" autocomplete="organization">
                         </div>
                         <div class="col-12">
                             <label for="message" class="form-label fw-bold">Message <span class="text-danger">*</span></label>
-                            <textarea name="message" id="message" rows="5" class="form-control form-control-lg" placeholder="Tell us about your campaign goals, target audience, and budget..." required></textarea>
+                            <textarea name="message" id="message" rows="5" class="form-control form-control-lg" placeholder="Tell us about your campaign goals, target audience, and budget..." required autocomplete="off"></textarea>
                         </div>
                         <div class="col-12">
                             <button type="submit" class="btn btn-danger btn-lg w-100">
@@ -222,19 +222,19 @@
                     {% csrf_token %}
                     <div class="mb-3">
                         <label for="modal_name" class="form-label">Your Name</label>
-                        <input type="text" name="name" id="modal_name" class="form-control" required>
+                        <input type="text" name="name" id="modal_name" class="form-control" required autocomplete="name">
                     </div>
                     <div class="mb-3">
                         <label for="modal_email" class="form-label">Email Address</label>
-                        <input type="email" name="email" id="modal_email" class="form-control" required>
+                        <input type="email" name="email" id="modal_email" class="form-control" required autocomplete="email">
                     </div>
                     <div class="mb-3">
                         <label for="modal_company" class="form-label">Company</label>
-                        <input type="text" name="company" id="modal_company" class="form-control">
+                        <input type="text" name="company" id="modal_company" class="form-control" autocomplete="organization">
                     </div>
                     <div class="mb-3">
                         <label for="modal_message" class="form-label">Message</label>
-                        <textarea name="message" id="modal_message" class="form-control" rows="4" required></textarea>
+                        <textarea name="message" id="modal_message" class="form-control" rows="4" required autocomplete="off"></textarea>
                     </div>
                     <button type="submit" class="btn btn-danger w-100">Submit Inquiry</button>
                 </form>
@@ -251,15 +251,4 @@ document.querySelectorAll('[data-bs-toggle="modal"][data-package]').forEach(btn 
     });
 });
 </script>
-
-<style>
-    .hover-card {
-        transition: var(--transition);
-    }
-
-    .hover-card:hover {
-        box-shadow: 0 12px 24px rgba(229, 9, 20, 0.2) !important;
-        transform: translateY(-5px);
-    }
-</style>
 {% endblock %}

@@ -71,12 +71,12 @@
                     <form method="POST">
                         {% csrf_token %}
                         <div class="mb-3">
-                            <label class="form-label">Your Name</label>
-                            <input type="text" name="author" class="form-control" placeholder="John Doe" required>
+                            <label for="comment_author" class="form-label">Your Name</label>
+                            <input type="text" name="author" id="comment_author" class="form-control" placeholder="John Doe" required autocomplete="name">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Your Comment</label>
-                            <textarea name="body" class="form-control" rows="4" placeholder="Share your thoughts..." required></textarea>
+                            <label for="comment_body" class="form-label">Your Comment</label>
+                            <textarea name="body" id="comment_body" class="form-control" rows="4" placeholder="Share your thoughts..." required autocomplete="off"></textarea>
                         </div>
                         <button type="submit" class="btn btn-buzz"><i class="bi bi-send"></i> Post Comment</button>
                     </form>
@@ -153,45 +153,4 @@
     </div>
 </div>
 
-<!-- Add Article Content CSS -->
-<style>
-    .article-content {
-        font-size: 1.1rem;
-        line-height: 1.8;
-    }
-
-    .article-content p {
-        margin-bottom: 1.5rem;
-    }
-
-    .article-content h2 {
-        margin-top: 2rem;
-        margin-bottom: 1rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 2px solid var(--primary-color);
-    }
-
-    .article-content h3 {
-        margin-top: 1.5rem;
-        margin-bottom: 0.8rem;
-    }
-
-    .article-content blockquote {
-        border-left: 4px solid var(--primary-color);
-        padding-left: 1.5rem;
-        margin: 1.5rem 0;
-        font-style: italic;
-        color: var(--text-light);
-    }
-
-    .article-content ul, 
-    .article-content ol {
-        margin-bottom: 1.5rem;
-        padding-left: 2rem;
-    }
-
-    .article-content li {
-        margin-bottom: 0.5rem;
-    }
-</style>
 {% endblock %}
