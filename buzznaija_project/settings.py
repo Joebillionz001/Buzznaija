@@ -77,7 +77,10 @@ ROOT_URLCONF = "buzznaija_project.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "static_root_files"],
+        # DIRS should point to a 'templates' directory if you have one at the project root.
+        # It should not point to a static files directory.
+        # If all your templates are inside your apps (like 'news/templates'), this can be an empty list.
+        "DIRS": [],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -144,7 +147,10 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-STATICFILES_DIRS = [BASE_DIR / "static_root_files"]  # Add this line
+# STATICFILES_DIRS is for project-wide static files not tied to a specific app.
+# Since your styles.css is correctly placed in 'news/static/css/', this line is not needed
+# and can be confusing. Django will find your app's static files automatically.
+STATICFILES_DIRS = []
 
 # Enable WhiteNoise to serve static files in production
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
