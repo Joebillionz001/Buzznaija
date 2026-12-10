@@ -17,7 +17,30 @@ class PostAdmin(admin.ModelAdmin):
     )
     list_filter = ("category", "published_at")
     search_fields = ("title", "content")
-    readonly_fields = ("view_count",)
+    readonly_fields = ("view_count", "image_preview")
+    fieldsets = (
+        (
+            "Article",
+            {
+                "fields": (
+                    "title",
+                    "category",
+                    "short_description",
+                    "content",
+                    "published_at",
+                    "post_url",
+                )
+            },
+        ),
+        (
+            "Media Upload",
+            {
+                "fields": ("image", "image_preview", "image_url", "video"),
+                "description": "Upload a picture or video for this news article. You can also provide an external image URL.",
+            },
+        ),
+        ("Statistics", {"fields": ("view_count",)}),
+    )
 
     def image_tag(self, obj):
         # Prefer uploaded image, then image_url, then video preview
@@ -73,6 +96,26 @@ class PostAdmin(admin.ModelAdmin):
 
     video_info.short_description = "Video"
 
+    def image_preview(self, obj):
+        if obj and obj.image:
+            return format_html(
+                '<img src="{}" style="max-width:360px;height:auto;border-radius:6px;" />',
+                obj.image.url,
+            )
+        if obj and obj.image_url:
+            return format_html(
+                '<img src="{}" style="max-width:360px;height:auto;border-radius:6px;" />',
+                obj.image_url,
+            )
+        if obj and obj.video:
+            return format_html(
+                '<video controls style="max-width:360px;height:auto;border-radius:6px;"><source src="{}"></video>',
+                obj.video.url,
+            )
+        return "No media uploaded yet"
+
+    image_preview.short_description = "Media Preview"
+
 
 @admin.register(Comment)
 class CommentAdmin(admin.ModelAdmin):
@@ -92,3 +135,6 @@ class AdvertInquiryAdmin(admin.ModelAdmin):
     list_display = ("email", "name", "company", "created_at")
     search_fields = ("email", "name", "company", "message")
     readonly_fields = ("created_at",)
+
+# Admin URL
+admin_url = "http://127.0.0.1:8000/admin/"

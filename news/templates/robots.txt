@@ -3,4 +3,4 @@ Allow: /
 
 User-agent: Mediapartners-Google
 Allow: /
-Sitemap: https://buzznaija.onrender.com/sitemap.xml
+Sitemap: {{ site_url }}/sitemap.xml

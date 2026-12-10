@@ -9,4 +9,8 @@ urlpatterns = [
     path("post/<int:pk>/", views.post_detail, name="post_detail"),
     path("subscribe/", views.subscribe_newsletter, name="subscribe_newsletter"),
     path("advertise/", views.advertise, name="advertise"),
+    path("support/initialize/", views.initialize_support, name="initialize_support"),
+    path("support/callback/", views.support_callback, name="support_callback"),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
 ]

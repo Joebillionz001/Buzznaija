@@ -18,15 +18,30 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
-from django.views.generic.base import RedirectView
+from django.views.generic import TemplateView
+
+from news.sitemaps import PostSitemap
+
+sitemaps = {"posts": PostSitemap}
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("news.urls")),
-    # Add this line to serve favicon.ico from the root
     path(
-        "favicon.ico", RedirectView.as_view(url="/static/favicon.ico", permanent=True)
+        "robots.txt",
+        TemplateView.as_view(
+            template_name="robots.txt",
+            content_type="text/plain",
+            extra_context={"site_url": settings.SITE_URL.rstrip("/")},
+        ),
+    ),
+    path(
+        "sitemap.xml",
+        sitemap,
+        {"sitemaps": sitemaps},
+        name="django.contrib.sitemaps.views.sitemap",
     ),
 ]
 

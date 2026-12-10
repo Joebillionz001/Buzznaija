@@ -2,6 +2,17 @@
 
 {% block title %}{{ meta_title }}{% endblock %}
 {% block description %}{{ meta_description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ meta_title }}{% endblock %}
+{% block og_description %}{{ meta_description }}{% endblock %}
+{% block og_url %}{{ post_url }}{% endblock %}
+{% block og_image_tags %}
+{% if meta_image %}
+<meta property="og:image" content="{{ meta_image }}">
+<meta property="og:image:secure_url" content="{{ meta_image }}">
+<meta property="og:image:alt" content="{{ post.title }}">
+{% endif %}
+{% endblock %}
 
 {% block content %}
 <div class="row">
@@ -20,20 +31,19 @@
             </header>
 
             {% if post.video %}
-            <figure class="mb-4">
-                <video class="img-fluid rounded" style="width: 100%; background-color: #000;" controls>
+            <figure class="mb-4 featured-media-frame">
+                <video class="featured-media" controls preload="metadata">
                     <source src="{{ post.video.url }}">
-                    Your browser does not support the video tag.
                 </video>
-                <figcaption class="text-muted small mt-2">Video: {{ post.title }}</figcaption>
+                <figcaption class="text-muted small px-3 py-2 bg-white">Video: {{ post.title }}</figcaption>
             </figure>
             {% elif post.image %}
-            <figure class="mb-4">
-                <img class="img-fluid rounded" src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width: 100%;">
+            <figure class="mb-4 featured-media-frame">
+                <img class="featured-media" src="{{ post.image.url }}" alt="{{ post.title }}">
             </figure>
             {% elif post.image_url %}
-            <figure class="mb-4">
-                <img class="img-fluid rounded" src="{{ post.image_url }}" alt="{{ post.title }}" style="max-width: 100%;">
+            <figure class="mb-4 featured-media-frame">
+                <img class="featured-media" src="{{ post.image_url }}" alt="{{ post.title }}">
             </figure>
             {% else %}
             <div class="bg-light rounded p-4 mb-4 text-center">
@@ -43,20 +53,24 @@
             {% endif %}
 
             <section class="mb-5 article-content">
+                {% if post.short_description %}
                 <p class="lead mb-4">{{ post.short_description }}</p>
+                {% else %}
+                <p class="lead mb-4">{{ post.content|striptags|truncatewords:40 }}</p>
+                {% endif %}
                 {{ post.content|linebreaks }}
             </section>
 
             <!-- Share Buttons -->
             <div class="mb-5 p-3 bg-light rounded">
                 <h5 class="mb-3">Share this article</h5>
-                <a href="https://x.com/intent/tweet?url=https://buzznaija.com{% url 'post_detail' post.pk %}&text={{ post.title }}" target="_blank" class="btn btn-outline-dark btn-sm me-2">
+                <a href="https://x.com/intent/tweet?url={{ post_url|urlencode }}&text={{ post.title|urlencode }}" target="_blank" class="btn btn-outline-dark btn-sm me-2">
                     <i class="bi bi-twitter-x"></i> Share on X
                 </a>
-                <a href="https://www.facebook.com/sharer/sharer.php?u=https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm me-2">
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ post_url|urlencode }}" target="_blank" class="btn btn-outline-dark btn-sm me-2">
                     <i class="bi bi-facebook"></i> Share on Facebook
                 </a>
-                <a href="https://wa.me/?text={{ post.title }} https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm">
+                <a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ post_url|urlencode }}" target="_blank" class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-whatsapp"></i> Share on WhatsApp
                 </a>
             </div>
@@ -139,13 +153,13 @@
         <div class="sidebar-box">
             <h4><i class="bi bi-share"></i> Share This</h4>
             <div class="d-grid gap-2">
-                <a href="https://x.com/intent/tweet?url=https://buzznaija.com{% url 'post_detail' post.pk %}&text={{ post.title }}" target="_blank" class="btn btn-outline-dark btn-sm">
+                <a href="https://x.com/intent/tweet?url={{ post_url|urlencode }}&text={{ post.title|urlencode }}" target="_blank" class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-twitter-x"></i> X
                 </a>
-                <a href="https://www.facebook.com/sharer/sharer.php?u=https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm">
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ post_url|urlencode }}" target="_blank" class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-facebook"></i> Facebook
                 </a>
-                <a href="https://wa.me/?text={{ post.title }} https://buzznaija.com{% url 'post_detail' post.pk %}" target="_blank" class="btn btn-outline-dark btn-sm">
+                <a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ post_url|urlencode }}" target="_blank" class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-whatsapp"></i> WhatsApp
                 </a>
             </div>

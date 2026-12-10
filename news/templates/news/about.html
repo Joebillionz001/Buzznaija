@@ -1,0 +1,16 @@
+{% extends 'news/base.html' %}
+
+{% block title %}About BuzzNaija{% endblock %}
+{% block description %}Learn about BuzzNaija and its news, entertainment, sports, politics, business, and technology coverage.{% endblock %}
+
+{% block content %}
+<section class="about-page">
+    <h1 class="mb-3">About BuzzNaija</h1>
+    <p class="lead">BuzzNaija delivers Nigerian news, entertainment, sports, politics, business, technology, and trending stories.</p>
+    <p>Our goal is to provide clear, readable reporting and useful updates for readers in Nigeria and beyond.</p>
+    <div class="mt-4">
+        <a href="{% url 'advertise' %}" class="btn btn-buzz me-2">Advertise with us</a>
+        <a href="{% url 'advertise' %}" class="btn btn-outline-dark">Contact us</a>
+    </div>
+</section>
+{% endblock %}

@@ -9,10 +9,20 @@
     <meta name="description"
         content="{% block description %}Get the latest Nigerian news, entertainment, gist, and trending headlines from BuzzNaija.{% endblock %}">
 
-    <!-- Google AdSense Verification & Auto Ads Snippet -->
-    <!-- Replace this with the exact script from your AdSense account -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6564843687350213"
+    <!-- Social sharing preview -->
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:site_name" content="BuzzNaija">
+    <meta property="og:title" content="{% block og_title %}BuzzNaija - Latest Nigerian News & Entertainment{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Get the latest Nigerian news, entertainment, gist, and trending headlines from BuzzNaija.{% endblock %}">
+    <meta property="og:url" content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock %}">
+    {% block og_image_tags %}{% endblock %}
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Google AdSense loads only when a publisher ID is configured -->
+    {% if adsense_publisher_id %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_publisher_id }}"
         crossorigin="anonymous"></script>
+    {% endif %}
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -52,10 +62,18 @@
                 <a href="{% url 'advertise' %}" class="btn btn-outline-light btn-sm me-3">
                     <i class="bi bi-megaphone-fill"></i> Advertise With Us
                 </a>
+                {% if request.user.is_staff %}
+                <a href="{% url 'admin:index' %}" class="btn btn-warning btn-sm me-3">
+                    <i class="bi bi-pencil-square"></i> Admin
+                </a>
+                {% endif %}
                 <!-- Search Bar -->
                 <form class="d-flex" action="{% url 'homepage' %}" method="get">
+                    {% if current_category %}
+                    <input type="hidden" name="category" value="{{ current_category|urlencode }}">
+                    {% endif %}
                     <input class="form-control me-2" type="search" name="q" placeholder="Search news..."
-                        aria-label="Search">
+                        value="{{ request.GET.q|default_if_none:'' }}" aria-label="Search">
                     <button class="btn btn-outline-light" type="submit">Search</button>
                 </form>
                 <!-- Dark/Light Mode Toggle -->
@@ -130,26 +148,21 @@
     <footer class="footer mt-auto py-3">
         <div class="container text-center">
             <div class="mb-2">
-                <a href="https://x.com/buzznaija" target="_blank" class="footer-social-icon me-3"><i
-                        class="bi bi-twitter-x"></i></a>
-                <a href="https://facebook.com/buzznaija" target="_blank" class="footer-social-icon me-3"><i
-                        class="bi bi-facebook"></i></a>
-                <a href="https://instagram.com/buzznaija" target="_blank" class="footer-social-icon me-3"><i
-                        class="bi bi-instagram"></i></a>
-                <a href="https://tiktok.com/@buzznaija" target="_blank" class="footer-social-icon"><i
-                        class="bi bi-tiktok"></i></a>
+                {% if social_links.x %}<a href="{{ social_links.x }}" target="_blank" rel="noopener" class="footer-social-icon me-3"><i class="bi bi-twitter-x"></i></a>{% endif %}
+                {% if social_links.facebook %}<a href="{{ social_links.facebook }}" target="_blank" rel="noopener" class="footer-social-icon me-3"><i class="bi bi-facebook"></i></a>{% endif %}
+                {% if social_links.instagram %}<a href="{{ social_links.instagram }}" target="_blank" rel="noopener" class="footer-social-icon me-3"><i class="bi bi-instagram"></i></a>{% endif %}
+                {% if social_links.tiktok %}<a href="{{ social_links.tiktok }}" target="_blank" rel="noopener" class="footer-social-icon"><i class="bi bi-tiktok"></i></a>{% endif %}
             </div>
             <div class="mb-2">
-                <a href="#" class="text-white">About</a> | <a href="#" class="text-white">Contact</a>
+                <a href="{% url 'about' %}" class="text-white">About</a> |
+                <a href="{% url 'advertise' %}" class="text-white">Contact</a>
             </div>
             <p class="mb-0 small">
-                A CodeX Creation. <br> © 2025 BuzzNaija – All rights reserved.
+                © 2026 BuzzNaija – All rights reserved.
             </p>
         </div>
     </footer>
 
-    <!-- Paystack Inline JS -->
-    <script src="https://js.paystack.co/v1/inline.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const darkModeSwitch = document.getElementById('darkModeSwitch');
@@ -206,35 +219,37 @@
         });
 
         // Paystack Support Logic
-        document.getElementById('proceedToPaymentBtn').addEventListener('click', function () {
-            const email = document.getElementById('supportEmail').value;
+        document.getElementById('proceedToPaymentBtn').addEventListener('click', async function () {
+            const email = document.getElementById('supportEmail').value.trim();
             const amount = document.getElementById('supportAmount').value;
 
-            // Simple validation
             if (!email || !amount || isNaN(amount) || amount < 100) {
                 alert('Please enter a valid email and an amount of at least NGN 100.');
                 return;
             }
 
-            // Hide the modal before opening Paystack
-            const supportModal = bootstrap.Modal.getInstance(document.getElementById('supportModal'));
-            supportModal.hide();
+            if (!{{ paystack_configured|yesno:'true,false' }}) {
+                alert('Online support is not configured yet. Please contact the site team.');
+                return;
+            }
 
-            let handler = PaystackPop.setup({
-                key: 'pk_live_fbf001f175602c4223a1a576070b9c422eb874e1', // Your public key
-                email: email,
-                amount: amount * 100, // Amount in kobo
-                currency: 'NGN',
-                ref: 'buzznaija-support-' + Math.floor((Math.random() * 1000000000) + 1), // generates a pseudo-unique reference.
-                callback: function (response) {
-                    alert('Thank you for your support! Transaction reference: ' + response.reference);
-                },
-                onClose: function () {
-                    // Optional: action to perform when the user closes the popup.
-                    // For example, you could show the modal again or do nothing.
-                }
-            });
-            handler.openIframe();
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('amount', amount);
+            formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+            try {
+                const response = await fetch('{% url "initialize_support" %}', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'X-CSRFToken': '{{ csrf_token }}' }
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || 'Unable to start payment.');
+                window.location.href = data.authorization_url;
+            } catch (error) {
+                alert(error.message);
+            }
         });
     </script>
 </body>

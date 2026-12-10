@@ -1,5 +1,8 @@
 {% extends 'news/base.html' %}
 
+{% block og_title %}BuzzNaija - Latest Nigerian News & Entertainment{% endblock %}
+{% block og_description %}Read the latest Nigerian news, entertainment, politics, sports and trending stories from BuzzNaija.{% endblock %}
+
 {% block content %}
 <!-- Hero Section -->
 <div class="hero-section">
@@ -16,18 +19,25 @@
             {% for post in posts %}
             <div class="card post-card">
                 <div class="post-card-image">
-                    {% if post.image %}
-                    <a href="{% url 'post_detail' post.pk %}">
+                    {% if post.video %}
+                    <a href="{% url 'post_detail' post.pk %}" class="post-media-link" aria-label="View video: {{ post.title }}">
+                        <video muted preload="metadata" aria-label="Video preview: {{ post.title }}">
+                            <source src="{{ post.video.url }}">
+                        </video>
+                        <span class="media-play-icon"><i class="bi bi-play-fill"></i></span>
+                    </a>
+                    {% elif post.image %}
+                    <a href="{% url 'post_detail' post.pk %}" class="post-media-link">
                         <img src="{{ post.image.url }}" alt="{{ post.title }}">
                     </a>
                     {% elif post.image_url %}
-                    <a href="{% url 'post_detail' post.pk %}">
+                    <a href="{% url 'post_detail' post.pk %}" class="post-media-link">
                         <img src="{{ post.image_url }}" alt="{{ post.title }}">
                     </a>
                     {% else %}
-                    <div class="bg-secondary w-100 h-100 d-flex align-items-center justify-content-center text-white">
-                        <i class="bi bi-image" style="font-size: 2rem;"></i>
-                    </div>
+                    <a href="{% url 'post_detail' post.pk %}" class="post-media-link post-media-placeholder">
+                        <i class="bi bi-image" aria-label="No featured media"></i>
+                    </a>
                     {% endif %}
                 </div>
                 <div class="post-card-content">
@@ -38,9 +48,13 @@
                             <span><i class="bi bi-eye"></i> {{ post.view_count }} views</span>
                         </div>
                         <h5 class="card-title"><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h5>
-                        <p class="card-text text-muted">{{ post.short_description|truncatewords:30 }}</p>
+                        {% if post.short_description %}
+                        <p class="card-text post-summary">{{ post.short_description|truncatewords:30 }}</p>
+                        {% else %}
+                        <p class="card-text post-summary">{{ post.content|striptags|truncatewords:30 }}</p>
+                        {% endif %}
                     </div>
-                    <a href="{% url 'post_detail' post.pk }}" class="btn btn-buzz btn-sm align-self-start">Read More</a>
+                    <a href="{% url 'post_detail' post.pk %}" class="btn btn-buzz btn-sm align-self-start">Read More</a>
                 </div>
             </div>
             {% empty %}
@@ -86,6 +100,7 @@
 
     <!-- Sidebar -->
     <div class="col-lg-4">
+        <div class="homepage-sidebar">
         <!-- Trending Box -->
         <div class="sidebar-box">
             <h4><i class="bi bi-fire"></i> Trending Now</h4>
@@ -95,6 +110,8 @@
                     <strong>{{ trend.title|truncatechars:50 }}</strong>
                     <div class="text-muted small">{{ trend.view_count }} views</div>
                 </a></li>
+                {% empty %}
+                <li class="sidebar-empty">No trending articles yet.</li>
                 {% endfor %}
             </ul>
         </div>
@@ -114,8 +131,9 @@
         <!-- Advertise Box -->
         <div class="sidebar-box" style="background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%); border: 1px solid rgba(229, 9, 20, 0.2);">
             <h4><i class="bi bi-megaphone"></i> Advertise</h4>
-            <p style="font-size: 0.95rem; margin-bottom: 1rem;">Reach millions of Nigerian readers. Partner with BuzzNaija.</p>
+            <p style="font-size: 0.95rem; margin-bottom: 1rem;">Promote your brand with BuzzNaija through homepage and category placements.</p>
             <a href="{% url 'advertise' %}" class="btn btn-buzz w-100"><i class="bi bi-arrow-right"></i> Learn More</a>
+        </div>
         </div>
     </div>
 </div>

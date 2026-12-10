@@ -1,3 +1,26 @@
+# Environment and secrets
 .env
-db.sqlite3
+.env.*
+!.env.example
+
+# Local database
+*.sqlite3
+
+# Python
 __pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Python installer/download diagnostics
+python-*.exe
+python-ftp.html
+python-installer.exe
+winget-*-output.txt
+winget-output.txt
+winget-search.txt
+
+# Media and generated files
+media/
+staticfiles/
+static_root_files/

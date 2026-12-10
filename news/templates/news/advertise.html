@@ -1,14 +1,14 @@
 {% extends 'news/base.html' %}
 
 {% block title %}Advertise with BuzzNaija{% endblock %}
-{% block description %}Promote your brand to millions of engaged Nigerian readers. Partner with BuzzNaija for targeted advertising solutions.{% endblock %}
+{% block description %}Promote your brand across BuzzNaija news and entertainment coverage with targeted advertising placements.{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
 <section class="mb-5 py-5" style="background: linear-gradient(135deg, rgba(229, 9, 20, 0.9) 0%, rgba(255, 107, 53, 0.8) 100%); color: white; border-bottom: 4px solid var(--primary-color);">
     <div class="container">
         <h1 class="display-4 fw-bold mb-2"><i class="bi bi-megaphone-fill"></i> Advertise with BuzzNaija</h1>
-        <p class="lead fs-5 mb-0">Reach millions of engaged Nigerian readers across news, entertainment and sports. Partner with BuzzNaija to promote your brand, products, and events.</p>
+        <p class="lead fs-5 mb-0">Promote your brand across BuzzNaija news, entertainment, sports and business coverage.</p>
     </div>
 </section>
 
@@ -132,15 +132,7 @@
         <section class="card border-0 shadow-sm">
             <div class="card-body">
                 <h3 class="card-title mb-4"><i class="bi bi-envelope"></i> Send Us Your Inquiry</h3>
-                {% if messages %}
-                    {% for message in messages %}
-                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                            {{ message }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    {% endfor %}
-                {% endif %}
-                <form method="post" action="{% url 'advertise' %}">
+                        <form method="post" action="{% url 'advertise' %}">
                     {% csrf_token %}
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -175,13 +167,15 @@
         <!-- Quick Contact -->
         <div class="sidebar-box mb-4">
             <h4><i class="bi bi-telephone-fill"></i> Quick Contact</h4>
+            {% if ads_email %}
             <div class="mb-3">
                 <strong>Email</strong>
-                <p class="mb-0"><a href="mailto:ads@buzznaija.com" class="text-decoration-none">ads@buzznaija.com</a></p>
+                <p class="mb-0"><a href="mailto:{{ ads_email }}" class="text-decoration-none">{{ ads_email }}</a></p>
             </div>
+            {% endif %}
             <div class="mb-3">
                 <strong>Phone</strong>
-                <p class="mb-0"><a href="tel:08062098556" class="text-decoration-none">08062098556</a></p>
+                <p class="mb-0"><a href="tel:{{ contact_phone }}" class="text-decoration-none">{{ contact_phone }}</a></p>
             </div>
             <div>
                 <strong>Office</strong>
@@ -203,8 +197,8 @@
         <!-- Testimonial -->
         <div class="sidebar-box" style="background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(255, 107, 53, 0.1) 100%); border: 1px solid rgba(229, 9, 20, 0.2);">
             <h4><i class="bi bi-quote"></i> Advertiser Success</h4>
-            <p class="small mb-3 fst-italic">"Partnering with BuzzNaija gave us excellent ROI and brand visibility across Nigeria."</p>
-            <p class="small text-muted mb-0"><strong>— Marketing Director, Tech Startup</strong></p>
+            <p class="small mb-3 fst-italic">BuzzNaija offers targeted placements across our homepage, categories, articles, and newsletter opportunities.</p>
+            <p class="small text-muted mb-0"><strong>Contact our advertising team for campaign options.</strong></p>
         </div>
     </div>
 </div>
@@ -246,8 +240,8 @@
 <script>
 document.querySelectorAll('[data-bs-toggle="modal"][data-package]').forEach(btn => {
     btn.addEventListener('click', function() {
-        const package = this.getAttribute('data-package');
-        document.getElementById('modal_message').value = `I'm interested in the ${package} advertising package. Please provide more details.`;
+        const packageName = btn.getAttribute('data-package');
+        document.getElementById('modal_message').value = `I'm interested in the ${packageName} advertising package. Please provide more details.`;
     });
 });
 </script>

@@ -32,13 +32,16 @@ SECRET_KEY = os.environ.get(
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-# Default to False; set DEBUG=True in your .env for local development
-DEBUG = os.environ.get("DEBUG", "False") == "True"
+# Default to True for local development; set DEBUG=False in your .env for production
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
 # Allowed hosts can be set as a comma-separated env var, e.g. ALLOWED_HOSTS=example.com,www.example.com
 ALLOWED_HOSTS = [
     h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()
 ]
+
+if DEBUG and not ALLOWED_HOSTS:
+    ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 # Backwards-compat: if this app is deployed on Render, the platform exposes RENDER_EXTERNAL_HOSTNAME
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
@@ -191,7 +194,7 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "True") == "True"
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@buzznaija.com")
 # Address that receives advertising inquiries
-ADS_EMAIL = os.environ.get("ADS_EMAIL", "ads@buzznaija.com")
+ADS_EMAIL = os.environ.get("ADS_EMAIL", "")
 
 
 # -------- File storage (S3 / Cloudinary) --------
@@ -256,3 +259,15 @@ LOGGING = {
         },
     },
 }
+
+SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000")
+ADSENSE_PUBLISHER_ID = os.environ.get("ADSENSE_PUBLISHER_ID", "")
+PAYSTACK_PUBLIC_KEY = os.environ.get("PAYSTACK_PUBLIC_KEY", "")
+PAYSTACK_SECRET_KEY = os.environ.get("PAYSTACK_SECRET_KEY", "")
+SOCIAL_LINKS = {
+    "x": os.environ.get("SOCIAL_X_URL", ""),
+    "facebook": os.environ.get("SOCIAL_FACEBOOK_URL", ""),
+    "instagram": os.environ.get("SOCIAL_INSTAGRAM_URL", ""),
+    "tiktok": os.environ.get("SOCIAL_TIKTOK_URL", ""),
+}
+CONTACT_PHONE = os.environ.get("CONTACT_PHONE", "08062908556")
