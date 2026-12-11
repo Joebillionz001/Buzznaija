@@ -99,7 +99,7 @@ def post_detail(request, pk):
         "meta_description": meta_description,
         "meta_image": meta_image,
     }
-    return render(request, "news/post_detail.html", context)
+    return render(request, "news/simple_post_detail.html", context)
 
 
 def subscribe_newsletter(request):
@@ -197,7 +197,7 @@ def advertise(request):
         "categories": categories,
         "current_category": None,
     }
-    return render(request, "news/advertise.html", context)
+    return render(request, "news/simple_advertise.html", context)
 
 
 def initialize_support(request):

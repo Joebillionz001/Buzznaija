@@ -1,0 +1,82 @@
+{% extends 'news/simple_base.html' %}
+
+{% block title %}{{ meta_title }}{% endblock %}
+{% block description %}{{ meta_description }}{% endblock %}
+
+{% block content %}
+<div class="page-layout">
+    <article class="article">
+        <h1>{{ post.title }}</h1>
+
+        <div class="post-meta">
+            <span>{{ post.published_at|date:"F d, Y" }}</span>
+            <a href="{% url 'homepage' %}?category={{ post.category|urlencode }}">{{ post.category }}</a>
+            <span>{{ post.view_count }} views</span>
+        </div>
+
+        {% if post.video %}
+        <video class="article-video" controls>
+            <source src="{{ post.video.url }}">
+        </video>
+        {% elif post.image %}
+        <img class="article-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+        {% elif post.image_url %}
+        <img class="article-image" src="{{ post.image_url }}" alt="{{ post.title }}">
+        {% endif %}
+
+        <div class="article-content">
+            {% if post.short_description %}<p><strong>{{ post.short_description }}</strong></p>{% endif %}
+            {{ post.content|linebreaks }}
+        </div>
+
+        <div class="share-links">
+            <a href="https://x.com/intent/tweet?url={{ post_url|urlencode }}&text={{ post.title|urlencode }}" target="_blank" rel="noopener">Share on X</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ post_url|urlencode }}" target="_blank" rel="noopener">Share on Facebook</a>
+            <a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ post_url|urlencode }}" target="_blank" rel="noopener">Share on WhatsApp</a>
+        </div>
+
+        <h2>Comments ({{ comments|length }})</h2>
+
+        <form class="comment-form" method="post">
+            {% csrf_token %}
+            <label for="comment-author">Your Name</label>
+            <input type="text" id="comment-author" name="author" required>
+
+            <label for="comment-body">Your Comment</label>
+            <textarea id="comment-body" name="body" rows="5" required></textarea>
+
+            <button class="primary-button" type="submit">Post Comment</button>
+        </form>
+
+        <div class="comment-list">
+            {% for comment in comments %}
+            <div class="comment">
+                <strong>{{ comment.author }}</strong>
+                <p>{{ comment.body }}</p>
+            </div>
+            {% empty %}
+            <p>No comments yet. Be the first to comment.</p>
+            {% endfor %}
+        </div>
+    </article>
+
+    <aside class="sidebar">
+        {% if related_posts %}
+        <section class="sidebar-box">
+            <h3>Related Posts</h3>
+            <ul>
+                {% for related in related_posts %}
+                <li><a href="{% url 'post_detail' related.pk %}">{{ related.title }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <section class="sidebar-box">
+            <h3>Advertise</h3>
+            <p>Promote your brand on BuzzNaija.</p>
+            <a class="primary-button" href="{% url 'advertise' %}">Learn More</a>
+        </section>
+    </aside>
+</div>
+{% endblock %}

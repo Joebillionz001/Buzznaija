@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BuzzNaija{% endblock %}</title>
+    <meta name="description" content="{% block description %}Latest Nigerian news, entertainment, sports and trending stories.{% endblock %}">
+
+    {% if adsense_publisher_id %}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_publisher_id }}" crossorigin="anonymous"></script>
+    {% endif %}
+
+    <link rel="stylesheet" href="{% static 'css/simple.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="{% url 'homepage' %}">BuzzNaija</a>
+
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-menu">
+                Menu
+            </button>
+
+            <nav class="main-menu" id="main-menu">
+                <a href="{% url 'homepage' %}">All News</a>
+                {% for category_item in categories %}
+                <a href="{% url 'homepage' %}?category={{ category_item|urlencode }}">{{ category_item }}</a>
+                {% endfor %}
+            </nav>
+
+            <form class="search-form" action="{% url 'homepage' %}" method="get">
+                <input type="search" name="q" value="{{ request.GET.q|default_if_none:'' }}" placeholder="Search news" aria-label="Search news">
+                <button type="submit">Search</button>
+            </form>
+
+            <button class="theme-button" type="button" aria-label="Change color theme">Dark</button>
+
+            {% if request.user.is_staff %}
+            <a class="admin-link" href="{% url 'admin:index' %}">Admin</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="container page-content">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <a href="{% url 'homepage' %}">BuzzNaija</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'advertise' %}">Contact</a>
+            <p>© 2026 BuzzNaija</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
